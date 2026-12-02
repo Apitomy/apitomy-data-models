@@ -1,0 +1,14 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "types": ["jest", "node"]
+  },
+  "include": [
+    "index.ts",
+    "src",
+    "tests"
+  ],
+  "exclude": [
+    "node_modules", "dist"
+  ]
+}
