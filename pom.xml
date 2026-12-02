@@ -60,7 +60,7 @@
         <maven.compiler.release>17</maven.compiler.release>
 
         <!-- Node Versions -->
-        <version.node-js>20.18.1</version.node-js>
+        <version.node-js>26.14.0</version.node-js>
 
         <!-- Dependency Versions (shared) -->
         <version.com.fasterxml.jackson>2.23.0</version.com.fasterxml.jackson>

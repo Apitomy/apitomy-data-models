@@ -4,7 +4,7 @@ module.exports = {
         "<rootDir>/tests"
     ],
     "transform": {
-        "^.+\\.tsx?$": "ts-jest"
+        "^.+\\.tsx?$": ["ts-jest", { "tsconfig": "tsconfig.test.json" }]
     },
     "verbose": true
 }
