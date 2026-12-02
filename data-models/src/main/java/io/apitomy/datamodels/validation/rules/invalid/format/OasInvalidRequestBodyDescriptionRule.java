@@ -16,6 +16,7 @@
 
 package io.apitomy.datamodels.validation.rules.invalid.format;
 
+import io.apitomy.datamodels.models.RequestBody;
 import io.apitomy.datamodels.models.openapi.OpenApiRequestBody;
 import io.apitomy.datamodels.validation.ValidationRule;
 import io.apitomy.datamodels.validation.ValidationRuleMetaData;
@@ -35,9 +36,10 @@ public class OasInvalidRequestBodyDescriptionRule extends ValidationRule {
     }
 
     @Override
-    public void visitRequestBody(OpenApiRequestBody node) {
-        if (hasValue(node.getDescription())) {
-            this.reportIfInvalid(isValidCommonMark(node.getDescription()), node, "description", map());
+    public void visitRequestBody(RequestBody node) {
+        OpenApiRequestBody rb = (OpenApiRequestBody) node;
+        if (hasValue(rb.getDescription())) {
+            this.reportIfInvalid(isValidCommonMark(rb.getDescription()), node, "description", map());
         }
     }
 

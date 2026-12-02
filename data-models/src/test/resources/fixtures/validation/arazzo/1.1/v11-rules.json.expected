@@ -1,0 +1,12 @@
+[ARZ-022] |medium| {/workflows[0]/steps[1]/outputs[emptySelector]->context} :: Selector is missing a 'context'.
+[ARZ-023] |medium| {/workflows[0]/steps[1]/outputs[emptySelector]->selector} :: Selector is missing a 'selector'.
+[ARZ-024] |medium| {/workflows[0]/steps[1]/outputs[emptySelector]->type} :: Selector is missing a 'type'.
+[ARZ-026] |medium| {/workflows[0]/steps[0]->action} :: Step must specify 'action' when 'channelPath' is set.
+[ARZ-030] |medium| {/->$self} :: Arazzo '$self' URI 'https://api.example.com/workflows/doc.json#bad-fragment' must be a valid URI-reference without a fragment.
+[ARZ-039] |medium| {/workflows[0]/steps[1]/outputs[badExprVersion]/type->version} :: Expression Type 'version' value 'invalid' is invalid. Must be one of: rfc6901.
+[ARZ-040] |medium| {/workflows[0]/steps[1]->action} :: Step action 'publish' is invalid. Must be one of: send, receive.
+[ARZ-041] |medium| {/workflows[0]/steps[0]->timeout} :: Step timeout '0' must be a positive integer.
+[ARZ-041] |medium| {/workflows[0]/steps[1]->timeout} :: Step timeout '-10' must be a positive integer.
+[ARZ-043] |medium| {/workflows[0]/steps[1]/outputs[badSelectorType]->type} :: Selector type 'regex' is invalid. Must be one of: jsonpointer, jsonpath, xpath.
+[ARZ-043] |medium| {/workflows[0]/steps[1]/requestBody/replacements[0]->targetSelectorType} :: Selector type 'regex' is invalid. Must be one of: jsonpointer, jsonpath, xpath.
+[ARZ-044] |medium| {/workflows[0]/steps[1]->null} :: Step must define exactly one of: operationId, operationPath, channelPath, workflowId.

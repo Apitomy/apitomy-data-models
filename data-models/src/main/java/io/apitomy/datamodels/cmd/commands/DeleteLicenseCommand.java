@@ -26,7 +26,7 @@ public class DeleteLicenseCommand extends DeleteNodeCommand<License> {
     @Override
     protected License readNode(Document doc, ObjectNode node) {
         Info info = (Info) io.apitomy.datamodels.util.NodeUtil.getProperty(doc, "info");
-        License license = info.createLicense();
+        License license = (License) io.apitomy.datamodels.util.NodeUtil.invokeMethod(info, "createLicense");
         Library.readNode(node, license);
         return license;
     }

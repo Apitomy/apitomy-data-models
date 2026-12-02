@@ -1,0 +1,1 @@
+[ARZ-031] |low| {/sourceDescriptions[0]->name} :: Source Description name 'invalid source.name!' should match pattern ^[A-Za-z0-9_\-]+$.

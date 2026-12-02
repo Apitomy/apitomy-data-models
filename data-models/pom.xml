@@ -144,6 +144,7 @@
                                 <specification>${project.basedir}/src/main/resources/specs/asyncapi.yaml</specification>
                                 <specification>${project.basedir}/src/main/resources/specs/openrpc.yaml</specification>
                                 <specification>${project.basedir}/src/main/resources/specs/json-schema.yaml</specification>
+                                <specification>${project.basedir}/src/main/resources/specs/arazzo.yaml</specification>
                             </specifications>
                             <testSubDir>fixtures</testSubDir>
                             <rootNamespace>io.apitomy.datamodels.models</rootNamespace>
