@@ -25,6 +25,7 @@ public class ModelTypeDetector {
      * - openapi
      * - swagger
      * - openrpc
+     * - arazzo
      *
      * Based on which property is defined, and the value of that property, the correct model
      * type is determined and returned.
@@ -87,6 +88,17 @@ public class ModelTypeDetector {
                 return ModelType.OPENRPC14;
             } else {
                 throw new UnsupportedModelTypeException("Unknown/unsupported OpenRPC version: " + openrpc);
+            }
+        }
+
+        String arazzo = getStringProp(json, "arazzo");
+        if (arazzo != null) {
+            if (arazzo.startsWith("1.0.") || "1.0".equals(arazzo)) {
+                return ModelType.ARAZZO10;
+            } else if (arazzo.startsWith("1.1.") || "1.1".equals(arazzo)) {
+                return ModelType.ARAZZO11;
+            } else {
+                throw new UnsupportedModelTypeException("Unknown/unsupported Arazzo version: " + arazzo);
             }
         }
 

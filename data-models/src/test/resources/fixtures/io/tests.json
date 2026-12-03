@@ -897,5 +897,29 @@
   {
     "name": "[JSON Schema 2020-12] Boolean Schemas",
     "test": "json-schema/2020-12/boolean-schemas.json"
+  },
+  {
+    "name": "[Arazzo 1.0] Simplest",
+    "test": "arazzo/1.0/simple/simplest.json"
+  },
+  {
+    "name": "[Arazzo 1.0] Simple Info With Extensions",
+    "test": "arazzo/1.0/simple/simple-info-extensions.json"
+  },
+  {
+    "name": "[Arazzo 1.0] Complete Pet Coupons",
+    "test": "arazzo/1.0/complete/pet-coupons.json"
+  },
+  {
+    "name": "[Arazzo 1.0] Complete Kitchen Sink",
+    "test": "arazzo/1.0/complete/kitchen-sink.json"
+  },
+  {
+    "name": "[Arazzo 1.1] Simplest",
+    "test": "arazzo/1.1/simple/simplest.json"
+  },
+  {
+    "name": "[Arazzo 1.1] Complete Async Pet Purchase",
+    "test": "arazzo/1.1/complete/async-pet-purchase.json"
   }
 ]

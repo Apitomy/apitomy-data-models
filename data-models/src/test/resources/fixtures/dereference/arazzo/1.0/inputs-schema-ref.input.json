@@ -1,0 +1,48 @@
+{
+    "arazzo": "1.0.1",
+    "info": {
+        "title": "Arazzo Dereference Test",
+        "version": "1.0.0"
+    },
+    "sourceDescriptions": [
+        {
+            "name": "petstore",
+            "url": "./petstore.yaml",
+            "type": "openapi"
+        }
+    ],
+    "workflows": [
+        {
+            "workflowId": "createUser",
+            "inputs": {
+                "$ref": "http://www.example.com/schemas/foo.json#/components/schemas/PersonWithAddress"
+            },
+            "steps": [
+                {
+                    "stepId": "step1",
+                    "operationId": "createUser",
+                    "parameters": [
+                        {
+                            "reference": "$components.parameters.page",
+                            "value": 1
+                        }
+                    ]
+                }
+            ]
+        }
+    ],
+    "components": {
+        "inputs": {
+            "InlinedAddress": {
+                "$ref": "http://www.example.com/schemas/foo.json#/components/schemas/Address"
+            }
+        },
+        "parameters": {
+            "page": {
+                "name": "page",
+                "in": "query",
+                "value": 1
+            }
+        }
+    }
+}

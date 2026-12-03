@@ -1,0 +1,13 @@
+{
+    "arazzo": "1.0.1",
+    "info": {
+        "title": "Simple Workflow",
+        "summary": "A minimal workflow document",
+        "description": "Demonstrates info fields and extensions.",
+        "version": "1.0.0",
+        "x-info-ext": "custom-value"
+    },
+    "x-root-ext": {
+        "nested": true
+    }
+}

@@ -25,7 +25,7 @@ public class DeleteContactCommand extends DeleteNodeCommand<Contact> {
     @Override
     protected Contact readNode(Document doc, ObjectNode node) {
         Info info = (Info) io.apitomy.datamodels.util.NodeUtil.getProperty(doc, "info");
-        Contact contact = info.createContact();
+        Contact contact = (Contact) io.apitomy.datamodels.util.NodeUtil.invokeMethod(info, "createContact");
         Library.readNode(node, contact);
         return contact;
     }

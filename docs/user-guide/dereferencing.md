@@ -6,7 +6,7 @@ in a self-contained document.
 
 !!! info "Two dereferencing APIs"
     This page covers **document** dereferencing through `Library`, which applies to OpenAPI,
-    AsyncAPI and OpenRPC. JSON Schema has its own dereferencer with different options — see
+    AsyncAPI, OpenRPC, and Arazzo. JSON Schema has its own dereferencer with different options — see
     [JSON Schema References](#json-schema-references) below. The two do not share an API.
 
 ## Basic Usage
