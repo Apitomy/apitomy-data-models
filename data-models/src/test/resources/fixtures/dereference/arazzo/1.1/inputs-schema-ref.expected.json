@@ -1,0 +1,51 @@
+{
+    "arazzo": "1.1.0",
+    "$self": "https://api.example.com/workflows/users.arazzo.json",
+    "info": {
+        "title": "Arazzo 1.1 Dereference Test",
+        "version": "1.1.0"
+    },
+    "sourceDescriptions": [
+        {
+            "name": "users",
+            "url": "./users.asyncapi.yaml",
+            "type": "asyncapi"
+        }
+    ],
+    "workflows": [
+        {
+            "workflowId": "publishUser",
+            "inputs": {
+                "$ref": "#/components/inputs/Address"
+            },
+            "steps": [
+                {
+                    "stepId": "sendUser",
+                    "channelPath": "{$sourceDescriptions.users.url}#/channels/users",
+                    "action": "send"
+                }
+            ]
+        }
+    ],
+    "components": {
+        "inputs": {
+            "Address": {
+                "type": "object",
+                "properties": {
+                    "street": {
+                        "type": "string"
+                    },
+                    "city": {
+                        "type": "string"
+                    },
+                    "state": {
+                        "type": "string"
+                    },
+                    "zip": {
+                        "type": "string"
+                    }
+                }
+            }
+        }
+    }
+}

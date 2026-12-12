@@ -187,6 +187,7 @@ using typed setters and `createXxx()` factory methods.
 | `ASYNCAPI20` – `ASYNCAPI26` | AsyncAPI 2.0 through 2.6 |
 | `ASYNCAPI30`, `ASYNCAPI31` | AsyncAPI 3.0, 3.1 |
 | `OPENRPC13`, `OPENRPC14` | OpenRPC 1.3, 1.4 |
+| `ARAZZO10`, `ARAZZO11` | Arazzo 1.0, 1.1 |
 | `JD4`, `JD6`, `JD7` | JSON Schema Draft 4, 6, 7 |
 | `JM201909`, `JM202012` | JSON Schema 2019-09, 2020-12 |
 | `JC` | JSON Schema compound (all drafts merged — see [Schema Compatibility](schema-compatibility.md)) |

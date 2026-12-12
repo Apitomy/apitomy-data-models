@@ -5,6 +5,7 @@ import io.apitomy.datamodels.Library;
 import io.apitomy.datamodels.cmd.AbstractCommand;
 import io.apitomy.datamodels.models.Document;
 import io.apitomy.datamodels.models.Info;
+import io.apitomy.datamodels.models.License;
 import io.apitomy.datamodels.util.LoggerUtil;
 import io.apitomy.datamodels.util.ModelTypeUtil;
 import io.apitomy.datamodels.util.NodeUtil;
@@ -35,7 +36,7 @@ public class ChangeLicenseCommand extends AbstractCommand {
     @Override
     public void execute(Document document) {
         LoggerUtil.info("[ChangeLicenseCommand] Executing.");
-        if (ModelTypeUtil.isJsonSchemaModel(document)) {
+        if (ModelTypeUtil.isJsonSchemaModel(document) || ModelTypeUtil.isArazzoModel(document)) {
             return;
         }
         this._oldLicense = null;
@@ -50,13 +51,15 @@ public class ChangeLicenseCommand extends AbstractCommand {
             info = newInfo;
         } else {
             this._oldLicense = null;
-            if (!this.isNullOrUndefined(info.getLicense())) {
-                this._oldLicense = Library.writeNode(info.getLicense());
+            License existingLicense = (License) NodeUtil.getProperty(info, "license");
+            if (!this.isNullOrUndefined(existingLicense)) {
+                this._oldLicense = Library.writeNode(existingLicense);
             }
         }
-        info.setLicense(info.createLicense());
-        info.getLicense().setName(this._newLicenseName);
-        info.getLicense().setUrl(this._newLicenseUrl);
+        License license = (License) NodeUtil.invokeMethod(info, "createLicense");
+        NodeUtil.setProperty(info, "license", license);
+        license.setName(this._newLicenseName);
+        license.setUrl(this._newLicenseUrl);
     }
 
     /**
@@ -65,17 +68,18 @@ public class ChangeLicenseCommand extends AbstractCommand {
     @Override
     public void undo(Document document) {
         LoggerUtil.info("[ChangeLicenseCommand] Reverting.");
-        if (ModelTypeUtil.isJsonSchemaModel(document)) {
+        if (ModelTypeUtil.isJsonSchemaModel(document) || ModelTypeUtil.isArazzoModel(document)) {
             return;
         }
         Info info = (Info) NodeUtil.getProperty(document, "info");
         if (this._nullInfo) {
             NodeUtil.setProperty(document, "info", null);
         } else if (NodeUtil.isDefined(this._oldLicense)) {
-            info.setLicense(info.createLicense());
-            Library.readNode(this._oldLicense, info.getLicense());
+            License license = (License) NodeUtil.invokeMethod(info, "createLicense");
+            NodeUtil.setProperty(info, "license", license);
+            Library.readNode(this._oldLicense, license);
         } else {
-            info.setLicense(null);
+            NodeUtil.setProperty(info, "license", null);
         }
     }
 

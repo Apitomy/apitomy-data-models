@@ -23,6 +23,8 @@ import io.apitomy.datamodels.models.Any;
 import io.apitomy.datamodels.models.MappedNode;
 import io.apitomy.datamodels.models.ModelType;
 import io.apitomy.datamodels.models.Node;
+import io.apitomy.datamodels.models.arazzo.v1x.v10.visitors.Arazzo10Traverser;
+import io.apitomy.datamodels.models.arazzo.v1x.v11.visitors.Arazzo11Traverser;
 import io.apitomy.datamodels.models.asyncapi.v2x.v20.visitors.AsyncApi20Traverser;
 import io.apitomy.datamodels.models.asyncapi.v2x.v21.visitors.AsyncApi21Traverser;
 import io.apitomy.datamodels.models.asyncapi.v2x.v22.visitors.AsyncApi22Traverser;
@@ -64,6 +66,12 @@ public class VisitorUtil {
             traverser = new ReverseTraverser(visitor);
         } else {
             switch (type) {
+                case ARAZZO10:
+                    traverser = new Arazzo10Traverser(visitor);
+                    break;
+                case ARAZZO11:
+                    traverser = new Arazzo11Traverser(visitor);
+                    break;
                 case ASYNCAPI20:
                     traverser = new AsyncApi20Traverser(visitor);
                     break;

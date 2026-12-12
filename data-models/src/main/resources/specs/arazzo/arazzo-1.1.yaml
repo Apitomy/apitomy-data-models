@@ -1,0 +1,453 @@
+name: Arazzo 1.1
+version: 1.1
+versions:
+  - version: 1.1.0
+    url: https://spec.openapis.org/arazzo/v1.1.0.html
+prefix: Arazzo11
+namespace: io.apitomy.datamodels.models.arazzo.v1x.v11
+majorVersionPrefix: Arazzo1x
+majorVersionNamespace: io.apitomy.datamodels.models.arazzo.v1x
+
+traits:
+  - name: Extensible
+    properties:
+      - name: '/^x-.+$/'
+        type: any
+        collection: extensions
+  - name: Referenceable
+    properties:
+      - name: '$ref'
+        type: string
+
+root:
+  type: Document
+
+entities:
+  - name: Document
+    traits:
+      - Extensible
+    properties:
+      - name: arazzo
+        type: string
+      - name: '$self'
+        type: string
+      - name: info
+        type: Info
+      - name: sourceDescriptions
+        type: '[SourceDescription]'
+      - name: workflows
+        type: '[Workflow]'
+      - name: components
+        type: Components
+    propertyOrder:
+      - $this
+      - $Extensible
+
+  - name: Info
+    traits:
+      - Extensible
+    properties:
+      - name: title
+        type: string
+      - name: summary
+        type: string
+      - name: description
+        type: string
+      - name: version
+        type: string
+    propertyOrder:
+      - $this
+      - $Extensible
+
+  - name: SourceDescription
+    traits:
+      - Extensible
+    properties:
+      - name: name
+        type: string
+      - name: url
+        type: string
+      - name: type
+        type: string
+    propertyOrder:
+      - $this
+      - $Extensible
+
+  - name: Workflow
+    traits:
+      - Extensible
+    properties:
+      - name: workflowId
+        type: string
+      - name: summary
+        type: string
+      - name: description
+        type: string
+      - name: inputs
+        type: Schema
+      - name: dependsOn
+        type: '[string]'
+      - name: steps
+        type: '[Step]'
+      - name: successActions
+        type: '[SuccessAction|Reusable]'
+        unionRules:
+          - unionType: Reusable
+            ruleType: propertyExists
+            propertyName: reference
+      - name: failureActions
+        type: '[FailureAction|Reusable]'
+        unionRules:
+          - unionType: Reusable
+            ruleType: propertyExists
+            propertyName: reference
+      - name: outputs
+        type: '{string|Selector}'
+      - name: parameters
+        type: '[Parameter|Reusable]'
+        unionRules:
+          - unionType: Reusable
+            ruleType: propertyExists
+            propertyName: reference
+    propertyOrder:
+      - $this
+      - $Extensible
+
+  - name: Step
+    traits:
+      - Extensible
+    properties:
+      - name: stepId
+        type: string
+      - name: description
+        type: string
+      - name: operationId
+        type: string
+      - name: operationPath
+        type: string
+      - name: channelPath
+        type: string
+      - name: workflowId
+        type: string
+      - name: action
+        type: string
+      - name: correlationId
+        type: any
+      - name: timeout
+        type: integer
+      - name: dependsOn
+        type: '[string]'
+      - name: parameters
+        type: '[Parameter|Reusable]'
+        unionRules:
+          - unionType: Reusable
+            ruleType: propertyExists
+            propertyName: reference
+      - name: requestBody
+        type: RequestBody
+      - name: successCriteria
+        type: '[Criterion]'
+      - name: onSuccess
+        type: '[SuccessAction|Reusable]'
+        unionRules:
+          - unionType: Reusable
+            ruleType: propertyExists
+            propertyName: reference
+      - name: onFailure
+        type: '[FailureAction|Reusable]'
+        unionRules:
+          - unionType: Reusable
+            ruleType: propertyExists
+            propertyName: reference
+      - name: outputs
+        type: '{string|Selector}'
+    propertyOrder:
+      - $this
+      - $Extensible
+
+  - name: Parameter
+    traits:
+      - Extensible
+    properties:
+      - name: name
+        type: string
+      - name: in
+        type: string
+      - name: value
+        type: 'Selector|any'
+        unionRules:
+          - unionType: Selector
+            ruleType: propertyExists
+            propertyName: selector
+    propertyOrder:
+      - $this
+      - $Extensible
+
+  - name: SuccessAction
+    traits:
+      - Extensible
+    properties:
+      - name: name
+        type: string
+      - name: type
+        type: string
+      - name: workflowId
+        type: string
+      - name: stepId
+        type: string
+      - name: parameters
+        type: '[Parameter|Reusable]'
+        unionRules:
+          - unionType: Reusable
+            ruleType: propertyExists
+            propertyName: reference
+      - name: criteria
+        type: '[Criterion]'
+    propertyOrder:
+      - $this
+      - $Extensible
+
+  - name: FailureAction
+    traits:
+      - Extensible
+    properties:
+      - name: name
+        type: string
+      - name: type
+        type: string
+      - name: workflowId
+        type: string
+      - name: stepId
+        type: string
+      - name: parameters
+        type: '[Parameter|Reusable]'
+        unionRules:
+          - unionType: Reusable
+            ruleType: propertyExists
+            propertyName: reference
+      - name: retryAfter
+        type: number
+      - name: retryLimit
+        type: integer
+      - name: criteria
+        type: '[Criterion]'
+    propertyOrder:
+      - $this
+      - $Extensible
+
+  - name: Components
+    traits:
+      - Extensible
+    properties:
+      - name: inputs
+        type: '{Schema}'
+      - name: parameters
+        type: '{Parameter}'
+      - name: successActions
+        type: '{SuccessAction}'
+      - name: failureActions
+        type: '{FailureAction}'
+    propertyOrder:
+      - $this
+      - $Extensible
+
+  - name: Reusable
+    properties:
+      - name: reference
+        type: string
+      - name: value
+        type: any
+    propertyOrder:
+      - $this
+
+  - name: Criterion
+    traits:
+      - Extensible
+    properties:
+      - name: context
+        type: string
+      - name: condition
+        type: string
+      - name: type
+        type: 'string|ExpressionType'
+    propertyOrder:
+      - $this
+      - $Extensible
+
+  - name: ExpressionType
+    traits:
+      - Extensible
+    properties:
+      - name: type
+        type: string
+      - name: version
+        type: string
+    propertyOrder:
+      - $this
+      - $Extensible
+
+  - name: Selector
+    traits:
+      - Extensible
+    properties:
+      - name: context
+        type: string
+      - name: selector
+        type: string
+      - name: type
+        type: 'string|ExpressionType'
+    propertyOrder:
+      - $this
+      - $Extensible
+
+  - name: RequestBody
+    traits:
+      - Extensible
+    properties:
+      - name: contentType
+        type: string
+      - name: payload
+        type: any
+      - name: replacements
+        type: '[PayloadReplacement]'
+    propertyOrder:
+      - $this
+      - $Extensible
+
+  - name: PayloadReplacement
+    traits:
+      - Extensible
+    properties:
+      - name: target
+        type: string
+      - name: targetSelectorType
+        type: 'string|ExpressionType'
+      - name: value
+        type: 'Selector|any'
+        unionRules:
+          - unionType: Selector
+            ruleType: propertyExists
+            propertyName: selector
+    propertyOrder:
+      - $this
+      - $Extensible
+
+  - name: Schema # JSON Schema 2020-12 used by Workflow.inputs and Components.inputs
+    traits:
+      - Extensible
+      - Referenceable
+    properties:
+      - name: '$id'
+        type: string
+      - name: '$schema'
+        type: string
+      - name: '$anchor'
+        type: string
+      - name: '$dynamicRef'
+        type: string
+      - name: '$dynamicAnchor'
+        type: string
+      - name: '$comment'
+        type: string
+      - name: '$defs'
+        type: '{Schema}'
+      - name: title
+        type: string
+      - name: description
+        type: string
+      - name: default
+        type: any
+      - name: examples
+        type: '[any]'
+      - name: readOnly
+        type: boolean
+      - name: writeOnly
+        type: boolean
+      - name: deprecated
+        type: boolean
+      - name: type
+        type: 'string|[string]'
+      - name: enum
+        type: '[any]'
+      - name: const
+        type: any
+      - name: format
+        type: string
+      - name: allOf
+        type: '[Schema]'
+      - name: anyOf
+        type: '[Schema]'
+      - name: oneOf
+        type: '[Schema]'
+      - name: not
+        type: Schema
+      - name: if
+        type: Schema
+      - name: then
+        type: Schema
+      - name: else
+        type: Schema
+      - name: multipleOf
+        type: number
+      - name: minimum
+        type: number
+      - name: maximum
+        type: number
+      - name: exclusiveMinimum
+        type: number
+      - name: exclusiveMaximum
+        type: number
+      - name: minLength
+        type: integer
+      - name: maxLength
+        type: integer
+      - name: pattern
+        type: string
+      - name: contentMediaType
+        type: string
+      - name: contentEncoding
+        type: string
+      - name: contentSchema
+        type: Schema
+      - name: prefixItems
+        type: '[Schema]'
+      - name: items
+        type: 'boolean|Schema'
+      - name: minItems
+        type: integer
+      - name: maxItems
+        type: integer
+      - name: uniqueItems
+        type: boolean
+      - name: contains
+        type: Schema
+      - name: minContains
+        type: integer
+      - name: maxContains
+        type: integer
+      - name: unevaluatedItems
+        type: 'boolean|Schema'
+      - name: properties
+        type: '{Schema}'
+      - name: patternProperties
+        type: '{Schema}'
+      - name: additionalProperties
+        type: 'boolean|Schema'
+      - name: required
+        type: '[string]'
+      - name: minProperties
+        type: integer
+      - name: maxProperties
+        type: integer
+      - name: dependentSchemas
+        type: '{Schema}'
+      - name: dependentRequired
+        type: '{any}'
+      - name: propertyNames
+        type: Schema
+      - name: unevaluatedProperties
+        type: 'boolean|Schema'
+    propertyOrder:
+      - $Referenceable
+      - $this
+      - $Extensible
