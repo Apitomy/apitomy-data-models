@@ -1,0 +1,3 @@
+[ARZ-002] |medium| {/->info} :: Arazzo document is missing the 'info' property.
+[ARZ-003] |medium| {/->sourceDescriptions} :: Arazzo document must define at least one entry in 'sourceDescriptions'.
+[ARZ-004] |medium| {/->workflows} :: Arazzo document must define at least one entry in 'workflows'.

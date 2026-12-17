@@ -8,6 +8,7 @@ import io.apitomy.datamodels.models.Example;
 import io.apitomy.datamodels.models.Link;
 import io.apitomy.datamodels.models.Node;
 import io.apitomy.datamodels.models.Parameter;
+import io.apitomy.datamodels.models.RequestBody;
 import io.apitomy.datamodels.models.Schema;
 import io.apitomy.datamodels.models.SecurityScheme;
 import io.apitomy.datamodels.models.openapi.OpenApiCallback;
@@ -131,14 +132,14 @@ public class OpenApi3NodeImporter extends ReferencedNodeImporter {
     }
 
     @Override
-    public void visitRequestBody(OpenApiRequestBody node) {
+    public void visitRequestBody(RequestBody node) {
         String componentType = "requestBodies";
         if (shouldInline()) {
             inlineComponent(componentType, node);
         } else {
             OpenApiComponents components = ensureOpenApiComponents();
             String name = generateNodeName(getNameHintFromRef("ImportedRequestBody"), getComponentNames(components.getRequestBodies()));
-            components.addRequestBody(name, node);
+            components.addRequestBody(name, (OpenApiRequestBody) node);
             setPathToImportedNode(node, componentType, name);
         }
     }

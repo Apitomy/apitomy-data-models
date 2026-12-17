@@ -63,6 +63,7 @@ Currently, the data model fully supports the following formats:
 * OpenAPI 2.0, 3.0.x, 3.1.x, 3.2.x
 * AsyncAPI 2.0, 2.1, 2.2, 2.3, 2.4, 2.5, 2.6, 3.0, 3.1
 * OpenRPC 1.3, 1.4
+* Arazzo 1.0, 1.1
 * JSON Schema Draft 4, Draft 6, Draft 7, 2019-09, 2020-12
 
 Barring oversights or bugs, the full document can be read and written successfully. In addition, the
@@ -91,6 +92,9 @@ specifications. As new versions are released, the library will be updated to inc
 
 ### OpenRPC
 * [OpenRPC 1.3 - 1.4](https://spec.open-rpc.org/)
+
+### Arazzo
+* [Arazzo 1.0 - 1.1](https://spec.openapis.org/arazzo/latest.html)
 
 ### JSON Schema
 * Draft 4, Draft 6, Draft 7, 2019-09, 2020-12

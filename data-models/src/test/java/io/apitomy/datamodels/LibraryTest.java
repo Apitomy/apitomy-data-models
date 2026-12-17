@@ -2,6 +2,8 @@ package io.apitomy.datamodels;
 
 import io.apitomy.datamodels.models.ModelType;
 import io.apitomy.datamodels.models.RootCapable;
+import io.apitomy.datamodels.models.arazzo.v1x.v10.Arazzo10Document;
+import io.apitomy.datamodels.models.arazzo.v1x.v11.Arazzo11Document;
 import io.apitomy.datamodels.models.jsonschema.JsonSchema;
 import io.apitomy.datamodels.models.jsonschema.modern.v202012.JM202012FullSchema;
 import io.apitomy.datamodels.models.openapi.OpenApiDocument;
@@ -99,6 +101,26 @@ public class LibraryTest {
         Assertions.assertEquals("1.4.0", document.getOpenrpc());
         Assertions.assertEquals("My RPC API", document.getInfo().getTitle());
         Assertions.assertEquals("1.0", document.getInfo().getVersion());
+    }
+
+    @Test
+    public void testCreateArazzo10And11() {
+        Arazzo10Document doc10 = (Arazzo10Document) Library.createDocument(ModelType.ARAZZO10);
+        doc10.setInfo(doc10.createInfo());
+        doc10.getInfo().setTitle("My Workflow");
+        doc10.getInfo().setVersion("1.0.0");
+        Assertions.assertEquals("1.0.1", doc10.getArazzo());
+        Assertions.assertEquals("My Workflow", doc10.getInfo().getTitle());
+        Assertions.assertEquals("1.0.0", doc10.getInfo().getVersion());
+
+        Arazzo11Document doc11 = (Arazzo11Document) Library.createDocument(ModelType.ARAZZO11);
+        doc11.set$self("https://example.com/workflow.json");
+        doc11.setInfo(doc11.createInfo());
+        doc11.getInfo().setTitle("My Async Workflow");
+        doc11.getInfo().setVersion("1.1.0");
+        Assertions.assertEquals("1.1.0", doc11.getArazzo());
+        Assertions.assertEquals("https://example.com/workflow.json", doc11.get$self());
+        Assertions.assertEquals("My Async Workflow", doc11.getInfo().getTitle());
     }
 
 }

@@ -17,6 +17,7 @@
 package io.apitomy.datamodels.validation.rules.invalid.format;
 
 import io.apitomy.datamodels.models.Parameter;
+import io.apitomy.datamodels.util.NodeUtil;
 import io.apitomy.datamodels.validation.ValidationRule;
 import io.apitomy.datamodels.validation.ValidationRuleMetaData;
 
@@ -43,8 +44,9 @@ public class InvalidParameterDescriptionRule extends ValidationRule {
 
     @Override
     public void visitParameter(Parameter node) {
-        if (hasValue(node.getDescription())) {
-            this.reportIfInvalid(isValidGFM(node.getDescription()), node, "description", map());
+        String description = (String) NodeUtil.getProperty(node, "description");
+        if (hasValue(description)) {
+            this.reportIfInvalid(isValidGFM(description), node, "description", map());
         }
     }
 

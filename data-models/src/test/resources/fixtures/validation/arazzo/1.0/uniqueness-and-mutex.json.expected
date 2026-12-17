@@ -1,0 +1,11 @@
+[ARZ-042] |medium| {/workflows[0]/steps[1]/onFailure[1]->retryAfter} :: Failure Action 'retryAfter' is invalid: only applicable when type is 'retry'.
+[ARZ-042] |medium| {/workflows[0]/steps[1]/onFailure[1]->retryLimit} :: Failure Action 'retryLimit' is invalid: only applicable when type is 'retry'.
+[ARZ-042] |medium| {/workflows[0]/steps[1]/onFailure[2]->retryAfter} :: Failure Action 'retryAfter' is invalid: must be a non-negative number.
+[ARZ-042] |medium| {/workflows[0]/steps[1]/onFailure[2]->retryLimit} :: Failure Action 'retryLimit' is invalid: must be a non-negative integer.
+[ARZ-044] |medium| {/workflows[0]/steps[0]->null} :: Step must define exactly one of: operationId, operationPath, workflowId.
+[ARZ-044] |medium| {/workflows[0]/steps[1]->null} :: Step must define exactly one of: operationId, operationPath, workflowId.
+[ARZ-045] |medium| {/workflows[0]/steps[1]/onFailure[0]->null} :: Action target is invalid: 'workflowId' and 'stepId' are mutually exclusive.
+[ARZ-045] |medium| {/workflows[0]/steps[1]/onSuccess[0]->null} :: Action target is invalid: actions of type 'goto' must specify either 'workflowId' or 'stepId'.
+[ARZ-046] |medium| {/sourceDescriptions[1]->name} :: Duplicate source description name 'petstore' found (source description names must be unique).
+[ARZ-047] |medium| {/workflows[1]->workflowId} :: Duplicate workflowId 'dupWorkflow' found (workflow IDs must be unique).
+[ARZ-048] |medium| {/workflows[0]/steps[1]->stepId} :: Duplicate stepId 'step1' found (step IDs must be unique within a workflow).

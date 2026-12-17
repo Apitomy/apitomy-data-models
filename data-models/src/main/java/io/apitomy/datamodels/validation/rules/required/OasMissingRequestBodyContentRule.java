@@ -16,7 +16,7 @@
 
 package io.apitomy.datamodels.validation.rules.required;
 
-import io.apitomy.datamodels.models.openapi.OpenApiRequestBody;
+import io.apitomy.datamodels.models.RequestBody;
 import io.apitomy.datamodels.util.NodeUtil;
 import io.apitomy.datamodels.validation.ValidationRuleMetaData;
 
@@ -34,10 +34,10 @@ public class OasMissingRequestBodyContentRule extends RequiredPropertyValidation
     }
 
     /**
-     * @see io.apitomy.datamodels.models.visitors.AllNodeVisitor#visitRequestBody(io.apitomy.datamodels.models.openapi.OpenApiRequestBody)
+     * @see io.apitomy.datamodels.models.visitors.AllNodeVisitor#visitRequestBody(io.apitomy.datamodels.models.RequestBody)
      */
     @Override
-    public void visitRequestBody(OpenApiRequestBody node) {
+    public void visitRequestBody(RequestBody node) {
         if (hasValue(NodeUtil.getProperty(node, "$ref"))) {
             return;
         }

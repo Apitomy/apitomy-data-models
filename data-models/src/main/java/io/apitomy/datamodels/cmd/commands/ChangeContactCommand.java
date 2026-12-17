@@ -3,6 +3,7 @@ package io.apitomy.datamodels.cmd.commands;
 import com.fasterxml.jackson.databind.node.ObjectNode;
 import io.apitomy.datamodels.Library;
 import io.apitomy.datamodels.cmd.AbstractCommand;
+import io.apitomy.datamodels.models.Contact;
 import io.apitomy.datamodels.models.Document;
 import io.apitomy.datamodels.models.Info;
 import io.apitomy.datamodels.util.LoggerUtil;
@@ -33,7 +34,7 @@ public class ChangeContactCommand extends AbstractCommand {
     @Override
     public void execute(Document document) {
         LoggerUtil.info("[ChangeContactCommand] Executing.");
-        if (ModelTypeUtil.isJsonSchemaModel(document)) {
+        if (ModelTypeUtil.isJsonSchemaModel(document) || ModelTypeUtil.isArazzoModel(document)) {
             return;
         }
         this._oldContact = null;
@@ -48,31 +49,34 @@ public class ChangeContactCommand extends AbstractCommand {
             info = newInfo;
         } else {
             this._oldContact = null;
-            if (NodeUtil.isDefined(info.getContact())) {
-                this._oldContact = Library.writeNode(info.getContact());
+            Contact existingContact = (Contact) NodeUtil.getProperty(info, "contact");
+            if (NodeUtil.isDefined(existingContact)) {
+                this._oldContact = Library.writeNode(existingContact);
             }
         }
 
-        info.setContact(info.createContact());
-        info.getContact().setName(this._newName);
-        info.getContact().setUrl(this._newUrl);
-        info.getContact().setEmail(this._newEmail);
+        Contact contact = (Contact) NodeUtil.invokeMethod(info, "createContact");
+        NodeUtil.setProperty(info, "contact", contact);
+        contact.setName(this._newName);
+        contact.setUrl(this._newUrl);
+        contact.setEmail(this._newEmail);
     }
 
     @Override
     public void undo(Document document) {
         LoggerUtil.info("[ChangeContactCommand] Reverting.");
-        if (ModelTypeUtil.isJsonSchemaModel(document)) {
+        if (ModelTypeUtil.isJsonSchemaModel(document) || ModelTypeUtil.isArazzoModel(document)) {
             return;
         }
         Info info = (Info) NodeUtil.getProperty(document, "info");
         if (this._nullInfo) {
             NodeUtil.setProperty(document, "info", null);
         } else if (NodeUtil.isDefined(this._oldContact)) {
-            info.setContact(info.createContact());
-            Library.readNode(this._oldContact, info.getContact());
+            Contact contact = (Contact) NodeUtil.invokeMethod(info, "createContact");
+            NodeUtil.setProperty(info, "contact", contact);
+            Library.readNode(this._oldContact, contact);
         } else {
-            info.setContact(null);
+            NodeUtil.setProperty(info, "contact", null);
         }
     }
 

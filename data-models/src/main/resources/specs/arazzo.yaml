@@ -1,0 +1,8 @@
+name: Arazzo
+url: https://spec.openapis.org/arazzo/latest.html
+description: The Arazzo Specification provides a mechanism to define sequences of calls and their dependencies to be woven together in the context of delivering outcomes when dealing with API descriptions.
+prefix: Arazzo
+namespace: io.apitomy.datamodels.models.arazzo
+versions:
+  - $ref: ./arazzo/arazzo-1.0.yaml
+  - $ref: ./arazzo/arazzo-1.1.yaml

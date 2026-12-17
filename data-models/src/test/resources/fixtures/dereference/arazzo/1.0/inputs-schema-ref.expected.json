@@ -1,0 +1,82 @@
+{
+    "arazzo": "1.0.1",
+    "info": {
+        "title": "Arazzo Dereference Test",
+        "version": "1.0.0"
+    },
+    "sourceDescriptions": [
+        {
+            "name": "petstore",
+            "url": "./petstore.yaml",
+            "type": "openapi"
+        }
+    ],
+    "workflows": [
+        {
+            "workflowId": "createUser",
+            "inputs": {
+                "$ref": "#/components/inputs/PersonWithAddress"
+            },
+            "steps": [
+                {
+                    "stepId": "step1",
+                    "operationId": "createUser",
+                    "parameters": [
+                        {
+                            "reference": "$components.parameters.page",
+                            "value": 1
+                        }
+                    ]
+                }
+            ]
+        }
+    ],
+    "components": {
+        "inputs": {
+            "InlinedAddress": {
+                "type": "object",
+                "properties": {
+                    "street": {
+                        "type": "string"
+                    },
+                    "city": {
+                        "type": "string"
+                    },
+                    "state": {
+                        "type": "string"
+                    },
+                    "zip": {
+                        "type": "string"
+                    }
+                }
+            },
+            "PersonWithAddress": {
+                "type": "object",
+                "properties": {
+                    "name": {
+                        "type": "string"
+                    },
+                    "age": {
+                        "format": "int32",
+                        "type": "integer"
+                    },
+                    "address": {
+                        "$ref": "#/components/inputs/InlinedAddress"
+                    }
+                },
+                "example": {
+                    "name": "John",
+                    "age": 48,
+                    "address": "12345 Main St"
+                }
+            }
+        },
+        "parameters": {
+            "page": {
+                "name": "page",
+                "in": "query",
+                "value": 1
+            }
+        }
+    }
+}

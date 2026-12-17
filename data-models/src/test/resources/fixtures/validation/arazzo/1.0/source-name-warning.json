@@ -1,0 +1,25 @@
+{
+    "arazzo": "1.0.1",
+    "info": {
+        "title": "Source Name Warning",
+        "version": "1.0.0"
+    },
+    "sourceDescriptions": [
+        {
+            "name": "invalid source.name!",
+            "url": "./openapi.yaml",
+            "type": "openapi"
+        }
+    ],
+    "workflows": [
+        {
+            "workflowId": "wf1",
+            "steps": [
+                {
+                    "stepId": "step1",
+                    "operationId": "op1"
+                }
+            ]
+        }
+    ]
+}

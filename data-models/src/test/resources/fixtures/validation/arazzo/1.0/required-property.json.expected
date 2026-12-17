@@ -1,0 +1,19 @@
+[ARZ-005] |medium| {/sourceDescriptions[0]->name} :: Source Description is missing a 'name'.
+[ARZ-006] |medium| {/sourceDescriptions[0]->url} :: Source Description is missing a 'url'.
+[ARZ-007] |medium| {/workflows[0]->workflowId} :: Workflow is missing a 'workflowId'.
+[ARZ-008] |medium| {/workflows[0]->steps} :: Workflow must define at least one entry in 'steps'.
+[ARZ-009] |medium| {/workflows[1]/steps[0]->stepId} :: Step is missing a 'stepId'.
+[ARZ-010] |medium| {/workflows[1]/steps[0]/parameters[0]->name} :: Parameter is missing a 'name'.
+[ARZ-011] |medium| {/workflows[1]/steps[0]/parameters[0]->value} :: Parameter is missing a 'value'.
+[ARZ-012] |medium| {/workflows[1]/steps[0]/onSuccess[0]->name} :: Success Action is missing a 'name'.
+[ARZ-013] |medium| {/workflows[1]/steps[0]/onSuccess[0]->type} :: Success Action is missing a 'type'.
+[ARZ-014] |medium| {/workflows[1]/steps[0]/onFailure[0]->name} :: Failure Action is missing a 'name'.
+[ARZ-015] |medium| {/workflows[1]/steps[0]/onFailure[0]->type} :: Failure Action is missing a 'type'.
+[ARZ-017] |medium| {/workflows[1]/steps[0]/successCriteria[0]->condition} :: Criterion is missing a 'condition'.
+[ARZ-018] |medium| {/workflows[1]/steps[0]/successCriteria[0]/type->type} :: Expression Type is missing a 'type'.
+[ARZ-019] |medium| {/workflows[1]/steps[0]/successCriteria[0]/type->version} :: Expression Type is missing a 'version'.
+[ARZ-020] |medium| {/workflows[1]/steps[0]/requestBody/replacements[0]->target} :: Payload Replacement is missing a 'target'.
+[ARZ-021] |medium| {/workflows[1]/steps[0]/requestBody/replacements[0]->value} :: Payload Replacement is missing a 'value'.
+[ARZ-025] |medium| {/workflows[1]/steps[0]/successCriteria[0]->context} :: Criterion must specify 'context' when 'type' is provided.
+[INF-001] |medium| {/info->title} :: API is missing a title.
+[INF-002] |medium| {/info->version} :: API is missing a version.

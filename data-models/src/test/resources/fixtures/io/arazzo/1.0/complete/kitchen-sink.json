@@ -1,0 +1,244 @@
+{
+    "arazzo": "1.0.1",
+    "info": {
+        "title": "Kitchen Sink Arazzo 1.0",
+        "summary": "Covers all Arazzo 1.0 entities",
+        "description": "Complete Arazzo 1.0 fixture exercising every object and property.",
+        "version": "1.0.0",
+        "x-info": true
+    },
+    "sourceDescriptions": [
+        {
+            "name": "petstore",
+            "url": "https://api.example.com/petstore/openapi.yaml",
+            "type": "openapi",
+            "x-source": "primary"
+        },
+        {
+            "name": "shared-flows",
+            "url": "./shared.arazzo.yaml",
+            "type": "arazzo"
+        }
+    ],
+    "workflows": [
+        {
+            "workflowId": "auth-workflow",
+            "summary": "Authenticate user",
+            "steps": [
+                {
+                    "stepId": "login",
+                    "operationId": "$sourceDescriptions.petstore.loginUser",
+                    "parameters": [
+                        {
+                            "name": "username",
+                            "in": "query",
+                            "value": "$inputs.username"
+                        }
+                    ],
+                    "successCriteria": [
+                        {
+                            "condition": "$statusCode == 200"
+                        }
+                    ],
+                    "outputs": {
+                        "token": "$response.body#/token"
+                    }
+                }
+            ],
+            "outputs": {
+                "authToken": "$steps.login.outputs.token"
+            }
+        },
+        {
+            "workflowId": "purchase-workflow",
+            "summary": "Purchase pet with replacements and actions",
+            "description": "Full workflow with all optional fields.",
+            "inputs": {
+                "type": "object",
+                "properties": {
+                    "petId": {
+                        "type": "integer",
+                        "minimum": 1
+                    },
+                    "quantity": {
+                        "type": "integer",
+                        "default": 1
+                    }
+                },
+                "required": [
+                    "petId"
+                ],
+                "additionalProperties": false
+            },
+            "dependsOn": [
+                "auth-workflow"
+            ],
+            "parameters": [
+                {
+                    "name": "X-Store-Id",
+                    "in": "header",
+                    "value": "store-42",
+                    "x-param": 1
+                },
+                {
+                    "reference": "$components.parameters.traceHeader",
+                    "value": "abc-123"
+                }
+            ],
+            "successActions": [
+                {
+                    "reference": "$components.successActions.endFlow"
+                }
+            ],
+            "failureActions": [
+                {
+                    "reference": "$components.failureActions.retryOn503"
+                }
+            ],
+            "steps": [
+                {
+                    "stepId": "create-order",
+                    "description": "Create an order",
+                    "operationPath": "{$sourceDescriptions.petstore.url}#/paths/~1store~1order/post",
+                    "parameters": [
+                        {
+                            "name": "session",
+                            "in": "cookie",
+                            "value": "$workflows.auth-workflow.outputs.authToken"
+                        }
+                    ],
+                    "requestBody": {
+                        "contentType": "application/json",
+                        "payload": {
+                            "petId": 0,
+                            "quantity": 1
+                        },
+                        "replacements": [
+                            {
+                                "target": "/petId",
+                                "value": "$inputs.petId",
+                                "x-replace": true
+                            },
+                            {
+                                "target": "/quantity",
+                                "value": 2
+                            }
+                        ],
+                        "x-body": "custom"
+                    },
+                    "successCriteria": [
+                        {
+                            "condition": "$statusCode == 200"
+                        },
+                        {
+                            "context": "$response.body",
+                            "condition": "$[?(@.status == 'placed')]",
+                            "type": {
+                                "type": "jsonpath",
+                                "version": "draft-goessner-dispatch-jsonpath-00",
+                                "x-expr": "legacy"
+                            },
+                            "x-crit": "checked"
+                        },
+                        {
+                            "context": "$response.header.X-Order-Id",
+                            "condition": "^[0-9]+$",
+                            "type": "regex"
+                        }
+                    ],
+                    "onSuccess": [
+                        {
+                            "name": "jumpToConfirm",
+                            "type": "goto",
+                            "stepId": "confirm-order",
+                            "criteria": [
+                                {
+                                    "condition": "$response.body#/needsConfirm == true"
+                                }
+                            ],
+                            "x-success": true
+                        },
+                        {
+                            "reference": "$components.successActions.endFlow"
+                        }
+                    ],
+                    "onFailure": [
+                        {
+                            "name": "retryAuth",
+                            "type": "retry",
+                            "workflowId": "auth-workflow",
+                            "retryAfter": 1.5,
+                            "retryLimit": 3,
+                            "criteria": [
+                                {
+                                    "condition": "$statusCode == 401"
+                                }
+                            ],
+                            "x-failure": true
+                        },
+                        {
+                            "reference": "$components.failureActions.retryOn503"
+                        }
+                    ],
+                    "outputs": {
+                        "orderId": "$response.body#/id"
+                    },
+                    "x-step": "order"
+                },
+                {
+                    "stepId": "confirm-order",
+                    "operationId": "$sourceDescriptions.petstore.confirmOrder",
+                    "successCriteria": [
+                        {
+                            "condition": "$statusCode == 200"
+                        }
+                    ]
+                }
+            ],
+            "outputs": {
+                "finalOrderId": "$steps.create-order.outputs.orderId"
+            },
+            "x-workflow": "purchase"
+        }
+    ],
+    "components": {
+        "inputs": {
+            "sharedInput": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "string"
+                    }
+                }
+            }
+        },
+        "parameters": {
+            "traceHeader": {
+                "name": "X-Trace-Id",
+                "in": "header",
+                "value": "default-trace"
+            }
+        },
+        "successActions": {
+            "endFlow": {
+                "name": "completeWorkflow",
+                "type": "end"
+            }
+        },
+        "failureActions": {
+            "retryOn503": {
+                "name": "retryUnavailable",
+                "type": "retry",
+                "retryAfter": 2,
+                "retryLimit": 5,
+                "criteria": [
+                    {
+                        "condition": "$statusCode == 503"
+                    }
+                ]
+            }
+        },
+        "x-components": true
+    },
+    "x-document": "1.0"
+}
