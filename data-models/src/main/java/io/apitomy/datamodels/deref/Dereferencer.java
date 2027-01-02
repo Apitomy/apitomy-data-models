@@ -176,6 +176,8 @@ public class Dereferencer {
             return new OpenApi3NodeImporter(doc, nodeWithUnresolvedRef, ref, shouldInline);
         } else if (ModelTypeUtil.isOpenRpcModel(doc)) {
             return new OpenRpcNodeImporter(doc, nodeWithUnresolvedRef, ref, shouldInline);
+        } else if (ModelTypeUtil.isArazzoModel(doc)) {
+            return new ArazzoNodeImporter(doc, nodeWithUnresolvedRef, ref, shouldInline);
         }
         throw new UnsupportedModelTypeException("Unsupported model type: " + doc.root().modelType());
     }

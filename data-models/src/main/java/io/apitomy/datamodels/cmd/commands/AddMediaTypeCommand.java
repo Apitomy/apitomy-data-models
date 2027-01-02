@@ -4,6 +4,7 @@ import io.apitomy.datamodels.cmd.AbstractCommand;
 import io.apitomy.datamodels.models.Document;
 import io.apitomy.datamodels.models.Node;
 import io.apitomy.datamodels.models.Parameter;
+import io.apitomy.datamodels.models.RequestBody;
 import io.apitomy.datamodels.models.openapi.OpenApiHeader;
 import io.apitomy.datamodels.models.openapi.OpenApiRequestBody;
 import io.apitomy.datamodels.models.openapi.OpenApiResponse;
@@ -81,11 +82,12 @@ public class AddMediaTypeCommand extends AbstractCommand {
         }
 
         @Override
-        public void visitRequestBody(OpenApiRequestBody node) {
-            if (node.getContent() != null && node.getContent().containsKey(this.mediaTypeName)) {
+        public void visitRequestBody(RequestBody node) {
+            OpenApiRequestBody rb = (OpenApiRequestBody) node;
+            if (rb.getContent() != null && rb.getContent().containsKey(this.mediaTypeName)) {
                 return;
             }
-            node.addContent(this.mediaTypeName, node.createMediaType());
+            rb.addContent(this.mediaTypeName, rb.createMediaType());
             this.created = true;
         }
 
@@ -128,8 +130,9 @@ public class AddMediaTypeCommand extends AbstractCommand {
         }
 
         @Override
-        public void visitRequestBody(OpenApiRequestBody node) {
-            node.removeContent(this.mediaTypeName);
+        public void visitRequestBody(RequestBody node) {
+            OpenApiRequestBody rb = (OpenApiRequestBody) node;
+            rb.removeContent(this.mediaTypeName);
         }
 
         @Override

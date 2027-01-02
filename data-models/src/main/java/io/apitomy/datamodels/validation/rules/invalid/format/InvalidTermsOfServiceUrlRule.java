@@ -17,6 +17,7 @@
 package io.apitomy.datamodels.validation.rules.invalid.format;
 
 import io.apitomy.datamodels.models.Info;
+import io.apitomy.datamodels.util.NodeUtil;
 import io.apitomy.datamodels.validation.ValidationRule;
 import io.apitomy.datamodels.validation.ValidationRuleMetaData;
 
@@ -39,8 +40,9 @@ public class InvalidTermsOfServiceUrlRule extends ValidationRule {
      */
     @Override
     public void visitInfo(Info node) {
-        if (hasValue(node.getTermsOfService())) {
-            this.reportIfInvalid(isValidUrl(node.getTermsOfService()), node, "termsOfService", map());
+        String termsOfService = (String) NodeUtil.getProperty(node, "termsOfService");
+        if (hasValue(termsOfService)) {
+            this.reportIfInvalid(isValidUrl(termsOfService), node, "termsOfService", map());
         }
     }
 

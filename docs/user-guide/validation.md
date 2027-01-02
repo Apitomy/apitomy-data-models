@@ -90,6 +90,7 @@ part of the specification the rule applies to:
 | `CHAN` | Channel (AsyncAPI) | `CHAN-001` |
 | `AAD`, `AAM`, `AAO` | AsyncAPI Document, Message, Operation | `AAD-001` |
 | `ORPC` | OpenRPC | `ORPC-001` |
+| `ARZ` | Arazzo | `ARZ-001` |
 
 Codes with a `DEF` suffix (e.g., `SDEF`, `PDEF`, `RDEF`) apply to component definitions
 (the reusable entries under `components/`).

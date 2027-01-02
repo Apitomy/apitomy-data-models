@@ -17,7 +17,7 @@
 package io.apitomy.datamodels.validation.rules.invalid.reference;
 
 import io.apitomy.datamodels.models.Referenceable;
-import io.apitomy.datamodels.models.openapi.OpenApiRequestBody;
+import io.apitomy.datamodels.models.RequestBody;
 import io.apitomy.datamodels.refs.ReferenceUtil;
 import io.apitomy.datamodels.validation.ValidationRule;
 import io.apitomy.datamodels.validation.ValidationRuleMetaData;
@@ -37,10 +37,10 @@ public class OasInvalidRequestBodyReferenceRule extends ValidationRule {
     }
 
     /**
-     * @see io.apitomy.datamodels.models.visitors.CombinedVisitorAdapter#visitRequestBody(io.apitomy.datamodels.models.openapi.OpenApiRequestBody)
+     * @see io.apitomy.datamodels.models.visitors.CombinedVisitorAdapter#visitRequestBody(io.apitomy.datamodels.models.RequestBody)
      */
     @Override
-    public void visitRequestBody(OpenApiRequestBody node) {
+    public void visitRequestBody(RequestBody node) {
         String ref = ((Referenceable) node).get$ref();
         if (hasValue(ref)) {
             this.reportIfInvalid(ReferenceUtil.canResolveRef(ref, node), node, "$ref", map());

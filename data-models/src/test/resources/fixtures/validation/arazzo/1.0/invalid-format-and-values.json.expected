@@ -1,0 +1,14 @@
+[ARZ-027] |medium| {/->arazzo} :: Arazzo version '1.0.bad' is an incorrect format (must be major.minor.patch).
+[ARZ-028] |medium| {/sourceDescriptions[0]->url} :: Source Description URL 'not a valid url' is not a valid URI-reference.
+[ARZ-029] |medium| {/workflows[0]/steps[0]/parameters[1]->reference} :: Reusable reference 'not-an-expression' is not a valid component runtime expression.
+[ARZ-032] |medium| {/components->parameters[bad key!]} :: Component key 'bad key!' does not match the required pattern ^[a-zA-Z0-9\.\-_]+$.
+[ARZ-033] |medium| {/workflows[0]->outputs[bad workflow output!]} :: Output key 'bad workflow output!' does not match the required pattern ^[a-zA-Z0-9\.\-_]+$.
+[ARZ-033] |medium| {/workflows[0]/steps[0]->outputs[bad output!]} :: Output key 'bad output!' does not match the required pattern ^[a-zA-Z0-9\.\-_]+$.
+[ARZ-034] |medium| {/sourceDescriptions[0]->type} :: Source Description type 'asyncapi' is invalid. Must be one of: openapi, arazzo.
+[ARZ-035] |medium| {/workflows[0]/steps[0]/parameters[0]->in} :: Parameter 'in' value 'querystring' is invalid. Must be one of: path, query, header, cookie.
+[ARZ-036] |medium| {/workflows[0]/steps[0]/onSuccess[0]->type} :: Success Action type 'invalidAction' is invalid. Must be one of: end, goto.
+[ARZ-037] |medium| {/workflows[0]/steps[0]/onFailure[0]->type} :: Failure Action type 'invalidAction' is invalid. Must be one of: end, retry, goto.
+[ARZ-038] |medium| {/workflows[0]/steps[0]/successCriteria[0]->type} :: Criterion type 'invalidType' is invalid. Must be one of: simple, regex, jsonpath, xpath.
+[ARZ-039] |medium| {/workflows[0]/steps[0]/successCriteria[1]/type->version} :: Expression Type 'version' value 'rfc9535' is invalid. Must be one of: draft-goessner-dispatch-jsonpath-00.
+[ARZ-049] |medium| {/workflows[0]/inputs->$ref} :: Schema reference must refer to a valid Schema definition.
+[ARZ-050] |medium| {/workflows[0]/steps[0]/parameters[2]->reference} :: Reusable reference '$components.parameters.missingParam' does not resolve to an existing component.

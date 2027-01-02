@@ -1,0 +1,83 @@
+{
+    "arazzo": "1.0.bad",
+    "info": {
+        "title": "Invalid Formats and Values",
+        "version": "1.0.0"
+    },
+    "sourceDescriptions": [
+        {
+            "name": "petstore",
+            "url": "not a valid url",
+            "type": "asyncapi"
+        }
+    ],
+    "workflows": [
+        {
+            "workflowId": "wf1",
+            "inputs": {
+                "$ref": "#/components/inputs/missingInput"
+            },
+            "steps": [
+                {
+                    "stepId": "step1",
+                    "operationId": "op1",
+                    "parameters": [
+                        {
+                            "name": "q",
+                            "in": "querystring",
+                            "value": "x=1"
+                        },
+                        {
+                            "reference": "not-an-expression"
+                        },
+                        {
+                            "reference": "$components.parameters.missingParam"
+                        }
+                    ],
+                    "successCriteria": [
+                        {
+                            "context": "$response.body",
+                            "condition": "$statusCode == 200",
+                            "type": "invalidType"
+                        },
+                        {
+                            "context": "$response.body",
+                            "condition": "$.id",
+                            "type": {
+                                "type": "jsonpath",
+                                "version": "rfc9535"
+                            }
+                        }
+                    ],
+                    "onSuccess": [
+                        {
+                            "name": "badSuccess",
+                            "type": "invalidAction"
+                        }
+                    ],
+                    "onFailure": [
+                        {
+                            "name": "badFailure",
+                            "type": "invalidAction"
+                        }
+                    ],
+                    "outputs": {
+                        "bad output!": "$response.body"
+                    }
+                }
+            ],
+            "outputs": {
+                "bad workflow output!": "$steps.step1.outputs.ok"
+            }
+        }
+    ],
+    "components": {
+        "parameters": {
+            "bad key!": {
+                "name": "p",
+                "in": "query",
+                "value": "1"
+            }
+        }
+    }
+}

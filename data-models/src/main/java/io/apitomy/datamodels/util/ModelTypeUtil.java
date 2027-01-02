@@ -12,6 +12,10 @@ public class ModelTypeUtil {
 
     public static String getVersion(ModelType type) {
         switch (type) {
+            case ARAZZO10:
+                return "1.0.1";
+            case ARAZZO11:
+                return "1.1.0";
             case ASYNCAPI20:
                 return "2.0.0";
             case ASYNCAPI21:
@@ -83,6 +87,9 @@ public class ModelTypeUtil {
             case OPENRPC13:
             case OPENRPC14:
                 return "openrpc";
+            case ARAZZO10:
+            case ARAZZO11:
+                return "arazzo";
             case JD4:
             case JD6:
             case JD7:
@@ -229,6 +236,34 @@ public class ModelTypeUtil {
         switch (node.root().modelType()) {
             case OPENRPC13:
             case OPENRPC14:
+                return true;
+            default:
+                return false;
+        }
+    }
+
+    public static boolean isArazzoModel(Node node) {
+        switch (node.root().modelType()) {
+            case ARAZZO10:
+            case ARAZZO11:
+                return true;
+            default:
+                return false;
+        }
+    }
+
+    public static boolean isArazzo10Model(Node node) {
+        switch (node.root().modelType()) {
+            case ARAZZO10:
+                return true;
+            default:
+                return false;
+        }
+    }
+
+    public static boolean isArazzo11Model(Node node) {
+        switch (node.root().modelType()) {
+            case ARAZZO11:
                 return true;
             default:
                 return false;

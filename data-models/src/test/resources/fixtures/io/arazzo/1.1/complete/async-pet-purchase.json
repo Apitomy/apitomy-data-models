@@ -1,0 +1,208 @@
+{
+    "arazzo": "1.1.0",
+    "$self": "https://api.example.com/workflows/pet-purchase.arazzo.json",
+    "info": {
+        "title": "A pet purchasing workflow",
+        "summary": "Showcases synchronous OpenAPI and asynchronous AsyncAPI steps",
+        "description": "Walks through searching, selecting, and purchasing a pet with async order confirmation.",
+        "version": "1.1.0"
+    },
+    "sourceDescriptions": [
+        {
+            "name": "petStoreDescription",
+            "url": "https://api.example.com/petstore/openapi.yaml",
+            "type": "openapi"
+        },
+        {
+            "name": "asyncOrderApiDescription",
+            "url": "./pet-asyncapi.yaml",
+            "type": "asyncapi"
+        }
+    ],
+    "workflows": [
+        {
+            "workflowId": "loginUserAndRetrievePet",
+            "summary": "Login user, search pets, and purchase asynchronously",
+            "inputs": {
+                "type": "object",
+                "properties": {
+                    "username": {
+                        "type": "string"
+                    },
+                    "password": {
+                        "type": "string"
+                    },
+                    "orderCorrelationId": {
+                        "type": "string"
+                    }
+                }
+            },
+            "steps": [
+                {
+                    "stepId": "loginStep",
+                    "description": "User login",
+                    "operationId": "$sourceDescriptions.petStoreDescription.loginUser",
+                    "parameters": [
+                        {
+                            "name": "credentials",
+                            "in": "querystring",
+                            "value": "username={$inputs.username}&password={$inputs.password}"
+                        }
+                    ],
+                    "successCriteria": [
+                        {
+                            "condition": "$statusCode == 200"
+                        }
+                    ],
+                    "outputs": {
+                        "sessionToken": "$response.body"
+                    }
+                },
+                {
+                    "stepId": "getPetStep",
+                    "description": "Retrieve available pets",
+                    "operationPath": "{$sourceDescriptions.petStoreDescription.url}#/paths/~1pet~1findByStatus/get",
+                    "parameters": [
+                        {
+                            "name": "status",
+                            "in": "query",
+                            "value": "available"
+                        },
+                        {
+                            "name": "Authorization",
+                            "in": "header",
+                            "value": {
+                                "context": "$steps.loginStep.outputs.sessionToken",
+                                "selector": "$.token",
+                                "type": "jsonpath"
+                            }
+                        }
+                    ],
+                    "successCriteria": [
+                        {
+                            "context": "$response.body",
+                            "condition": "$[?@.status == 'available']",
+                            "type": {
+                                "type": "jsonpath",
+                                "version": "rfc9535"
+                            }
+                        }
+                    ],
+                    "onSuccess": [
+                        {
+                            "name": "fallbackWorkflow",
+                            "type": "goto",
+                            "workflowId": "fallbackOrder",
+                            "parameters": [
+                                {
+                                    "name": "reason",
+                                    "value": "none-available"
+                                }
+                            ],
+                            "criteria": [
+                                {
+                                    "condition": "$response.body#/0 == null"
+                                }
+                            ]
+                        }
+                    ],
+                    "outputs": {
+                        "petId": {
+                            "context": "$response.body",
+                            "selector": "$[0].id",
+                            "type": {
+                                "type": "jsonpath",
+                                "version": "rfc9535"
+                            }
+                        }
+                    }
+                },
+                {
+                    "stepId": "purchasePetStep",
+                    "description": "Send place-order event",
+                    "channelPath": "{$sourceDescriptions.asyncOrderApiDescription.url}#/channels/placeOrder",
+                    "action": "send",
+                    "parameters": [
+                        {
+                            "name": "orderCorrelationId",
+                            "in": "header",
+                            "value": "$inputs.orderCorrelationId"
+                        }
+                    ],
+                    "requestBody": {
+                        "contentType": "application/json",
+                        "payload": {
+                            "petId": "$steps.getPetStep.outputs.petId"
+                        },
+                        "replacements": [
+                            {
+                                "target": "$.petId",
+                                "targetSelectorType": {
+                                    "type": "jsonpath",
+                                    "version": "rfc9535"
+                                },
+                                "value": {
+                                    "context": "$steps.getPetStep.outputs.petId",
+                                    "selector": "/id",
+                                    "type": {
+                                        "type": "jsonpointer",
+                                        "version": "rfc6901"
+                                    }
+                                }
+                            }
+                        ]
+                    }
+                },
+                {
+                    "stepId": "confirmPetPurchaseStep",
+                    "description": "Receive order confirmation event",
+                    "channelPath": "{$sourceDescriptions.asyncOrderApiDescription.url}#/channels/confirmOrder",
+                    "action": "receive",
+                    "correlationId": "$inputs.orderCorrelationId",
+                    "timeout": 6000,
+                    "dependsOn": [
+                        "purchasePetStep"
+                    ],
+                    "successCriteria": [
+                        {
+                            "condition": "$message.payload.status == 'ok'"
+                        }
+                    ],
+                    "onFailure": [
+                        {
+                            "name": "handleTimeout",
+                            "type": "goto",
+                            "workflowId": "fallbackOrder",
+                            "parameters": [
+                                {
+                                    "name": "reason",
+                                    "value": "timeout"
+                                }
+                            ]
+                        }
+                    ],
+                    "outputs": {
+                        "orderId": "$message.payload.orderId"
+                    }
+                }
+            ],
+            "outputs": {
+                "orderId": "$steps.confirmPetPurchaseStep.outputs.orderId",
+                "selectedPetId": {
+                    "context": "$steps.getPetStep.outputs.petId",
+                    "selector": "/id",
+                    "type": "jsonpointer"
+                }
+            }
+        },
+        {
+            "workflowId": "fallbackOrder",
+            "steps": [
+                {
+                    "stepId": "notifySupport",
+                    "operationId": "$sourceDescriptions.petStoreDescription.notifySupport"
+                }
+            ]
+        }
+    ]
+}

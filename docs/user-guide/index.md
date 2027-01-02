@@ -59,6 +59,7 @@ The library auto-detects the specification type and version when parsing a docum
 | OpenAPI | 2.0, 3.0.x, 3.1.x, 3.2.x |
 | AsyncAPI | 2.0, 2.1, 2.2, 2.3, 2.4, 2.5, 2.6, 3.0, 3.1 |
 | OpenRPC | 1.3, 1.4 |
+| Arazzo | 1.0, 1.1 |
 | JSON Schema | Draft 4, Draft 6, Draft 7, 2019-09, 2020-12 |
 
 !!! info "JSON Schema in TypeScript"

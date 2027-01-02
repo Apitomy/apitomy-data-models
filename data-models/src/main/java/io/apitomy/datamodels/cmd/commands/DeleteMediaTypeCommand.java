@@ -6,6 +6,7 @@ import io.apitomy.datamodels.cmd.AbstractCommand;
 import io.apitomy.datamodels.models.Document;
 import io.apitomy.datamodels.models.Node;
 import io.apitomy.datamodels.models.Parameter;
+import io.apitomy.datamodels.models.RequestBody;
 import io.apitomy.datamodels.models.openapi.OpenApiHeader;
 import io.apitomy.datamodels.models.openapi.OpenApiMediaType;
 import io.apitomy.datamodels.models.openapi.OpenApiRequestBody;
@@ -96,9 +97,10 @@ public class DeleteMediaTypeCommand extends AbstractCommand {
         }
 
         @Override
-        public void visitRequestBody(OpenApiRequestBody node) {
-            index = AbstractCommand.indexOf(node.getContent().keySet(), this.mediaTypeName);
-            node.removeContent(this.mediaTypeName);
+        public void visitRequestBody(RequestBody node) {
+            OpenApiRequestBody rb = (OpenApiRequestBody) node;
+            index = AbstractCommand.indexOf(rb.getContent().keySet(), this.mediaTypeName);
+            rb.removeContent(this.mediaTypeName);
         }
 
         @Override
@@ -140,13 +142,14 @@ public class DeleteMediaTypeCommand extends AbstractCommand {
         }
 
         @Override
-        public void visitRequestBody(OpenApiRequestBody node) {
-            OpenApiMediaType mediaType = node.createMediaType();
+        public void visitRequestBody(RequestBody node) {
+            OpenApiRequestBody rb = (OpenApiRequestBody) node;
+            OpenApiMediaType mediaType = rb.createMediaType();
             Library.readNode(this.oldMediaType, mediaType);
             if (this.oldMediaTypeIndex > -1) {
-                node.insertContent(this.mediaTypeName, mediaType, this.oldMediaTypeIndex);
+                rb.insertContent(this.mediaTypeName, mediaType, this.oldMediaTypeIndex);
             } else {
-                node.addContent(this.mediaTypeName, mediaType);
+                rb.addContent(this.mediaTypeName, mediaType);
             }
         }
 

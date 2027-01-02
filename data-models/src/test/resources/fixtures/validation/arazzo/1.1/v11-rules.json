@@ -1,0 +1,59 @@
+{
+    "arazzo": "1.1.0",
+    "$self": "https://api.example.com/workflows/doc.json#bad-fragment",
+    "info": {
+        "title": "Arazzo 1.1 Validation Rules",
+        "version": "1.1.0"
+    },
+    "sourceDescriptions": [
+        {
+            "name": "events",
+            "url": "./events.asyncapi.yaml",
+            "type": "asyncapi"
+        }
+    ],
+    "workflows": [
+        {
+            "workflowId": "asyncFlow",
+            "steps": [
+                {
+                    "stepId": "missingAction",
+                    "channelPath": "{$sourceDescriptions.events.url}#/channels/orders",
+                    "timeout": 0
+                },
+                {
+                    "stepId": "badActionAndMutex",
+                    "operationId": "op1",
+                    "channelPath": "{$sourceDescriptions.events.url}#/channels/orders",
+                    "action": "publish",
+                    "timeout": -10,
+                    "requestBody": {
+                        "replacements": [
+                            {
+                                "target": "$.id",
+                                "targetSelectorType": "regex",
+                                "value": "123"
+                            }
+                        ]
+                    },
+                    "outputs": {
+                        "emptySelector": {},
+                        "badSelectorType": {
+                            "context": "$message.payload",
+                            "selector": "$.id",
+                            "type": "regex"
+                        },
+                        "badExprVersion": {
+                            "context": "$message.payload",
+                            "selector": "/id",
+                            "type": {
+                                "type": "jsonpointer",
+                                "version": "invalid"
+                            }
+                        }
+                    }
+                }
+            ]
+        }
+    ]
+}

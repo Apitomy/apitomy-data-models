@@ -16,7 +16,7 @@
 
 package io.apitomy.datamodels.validation.rules.invalid.name;
 
-import io.apitomy.datamodels.models.openapi.OpenApiRequestBody;
+import io.apitomy.datamodels.models.RequestBody;
 import io.apitomy.datamodels.validation.ValidationRuleMetaData;
 
 /**
@@ -34,10 +34,10 @@ public class OasInvalidRequestBodyDefinitionNameRule extends OasInvalidPropertyN
     }
 
     /**
-     * @see io.apitomy.datamodels.models.visitors.CombinedVisitorAdapter#visitRequestBody(io.apitomy.datamodels.models.openapi.OpenApiRequestBody)
+     * @see io.apitomy.datamodels.models.visitors.CombinedVisitorAdapter#visitRequestBody(io.apitomy.datamodels.models.RequestBody)
      */
     @Override
-    public void visitRequestBody(OpenApiRequestBody node) {
+    public void visitRequestBody(RequestBody node) {
         if (isDefinition(node)) {
             String name = getDefinitionName(node);
             this.reportIfInvalid(isValidDefinitionName(name), node, "name", map());

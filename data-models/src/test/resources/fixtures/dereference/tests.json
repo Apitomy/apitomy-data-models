@@ -129,5 +129,15 @@
         "input" : "oai3/protobuf-schema-ref-unsupported.input.json",
         "expected" : "oai3/protobuf-schema-ref-unsupported.expected.json",
         "strict" : false
+    },
+    {
+        "name" : "[Arazzo 1.0] Inputs Schema Reference",
+        "input" : "arazzo/1.0/inputs-schema-ref.input.json",
+        "expected" : "arazzo/1.0/inputs-schema-ref.expected.json"
+    },
+    {
+        "name" : "[Arazzo 1.1] Inputs Schema Reference",
+        "input" : "arazzo/1.1/inputs-schema-ref.input.json",
+        "expected" : "arazzo/1.1/inputs-schema-ref.expected.json"
     }
 ]
